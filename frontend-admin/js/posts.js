@@ -150,7 +150,7 @@ async function openPostForm(id) {
 
   if (isEdit) {
     try {
-      const res = await api.getPost(id);
+      const res = await api.getPostForEdit(id);
       post = res.data;
     } catch (e) {
       showToast('加载文章失败', 'error');

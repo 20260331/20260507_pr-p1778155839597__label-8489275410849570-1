@@ -49,9 +49,11 @@ router.get('/:id', (req, res) => {
   if (!post) {
     return res.status(404).json({ code: 404, message: '文章不存在' });
   }
-  // 增加浏览量
-  db.prepare('UPDATE posts SET view_count = view_count + 1 WHERE id = ?').run(req.params.id);
-  post.view_count += 1;
+  const incView = req.query.inc_view !== 'false';
+  if (incView) {
+    db.prepare('UPDATE posts SET view_count = view_count + 1 WHERE id = ?').run(req.params.id);
+    post.view_count += 1;
+  }
   res.json({ code: 200, data: post });
 });
 
