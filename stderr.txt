@@ -1,0 +1,1 @@
+D:\Python\Python312\python.exe: can't open file 'D:\\code\\trae\\gsb\\20260507_pr\\label-00825-main-bug�޸�-1\\TestM_1\\scripts\\get_ai_input_history.py': [Errno 2] No such file or directory
