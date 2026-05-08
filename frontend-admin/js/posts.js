@@ -85,7 +85,7 @@ function renderPostsList() {
   }
 
   container.innerHTML = `<div class="post-list">${postsState.list.map(post => `
-    <div class="post-card" onclick="viewArticle(${post.id})">
+    <div class="post-card" onclick="previewArticle(${post.id})">
       ${post.cover_image ? `<div class="post-card-cover"><img src="${post.cover_image}" alt="${post.title}" loading="lazy"></div>` : `<div class="post-card-cover" style="background:linear-gradient(135deg,var(--color-primary-bg),#E0E7FF);display:flex;align-items:center;justify-content:center;"><span style="font-size:36px;font-weight:700;color:var(--color-primary);opacity:0.3;">${post.title.charAt(0)}</span></div>`}
       <div class="post-card-body">
         <div class="post-card-title">${post.title}</div>

@@ -97,7 +97,7 @@ async function renderDashboard() {
       `;
     } else {
       document.getElementById('dashRecentPosts').innerHTML = list.map(post => `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--color-border-light);cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='#FAFAFA'" onmouseout="this.style.background=''" onclick="viewArticle(${post.id})">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--color-border-light);cursor:pointer;transition:background 0.15s;" onmouseover="this.style.background='#FAFAFA'" onmouseout="this.style.background=''" onclick="previewArticle(${post.id})">
           <div style="min-width:0;flex:1;">
             <div style="font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${post.title}</div>
             <div style="font-size:12px;color:var(--color-text-placeholder);margin-top:2px;">${formatShortDate(post.created_at)} · ${post.category}</div>

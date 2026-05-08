@@ -39,6 +39,7 @@ const api = {
     return request(`/posts?${query}`);
   },
   getPost: (id) => request(`/posts/${id}`),
+  incrementView: (id) => request(`/posts/${id}/view`, { method: 'POST' }),
   createPost: (data) => request('/posts', { method: 'POST', body: data }),
   updatePost: (id, data) => request(`/posts/${id}`, { method: 'PUT', body: data }),
   deletePost: (id) => request(`/posts/${id}`, { method: 'DELETE' }),
