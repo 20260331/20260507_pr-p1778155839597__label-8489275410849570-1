@@ -117,9 +117,57 @@ async function viewArticle(id) {
     const res = await api.getPost(id);
     const post = res.data;
 
+    api.incrementView(id).then(viewRes => {
+      post.view_count = viewRes.data.view_count;
+      const viewEl = document.getElementById('articleViewCount');
+      if (viewEl) viewEl.textContent = post.view_count + ' 次阅读';
+    }).catch(() => {});
+
     container.innerHTML = `
       <div style="max-width:800px;margin:0 auto;">
         <button class="btn btn-default btn-sm" onclick="navigateTo(window._prevPage||'blog')" style="margin-bottom:16px;">
+          ${Icons.arrowLeft} 返回
+        </button>
+        <div class="card">
+          ${post.cover_image ? `<div class="article-cover"><img src="${post.cover_image}" alt="${post.title}"></div>` : ''}
+          <div class="card-body">
+            <div class="article-header">
+              <h1 class="article-title">${post.title}</h1>
+              <div class="article-meta">
+                <span>${Icons.folder} ${post.category}</span>
+                <span>${Icons.calendar} ${formatDate(post.created_at)}</span>
+                <span>${Icons.eye} <span id="articleViewCount">${post.view_count} 次阅读</span></span>
+                ${post.tags ? `<span>${Icons.tag} ${post.tags}</span>` : ''}
+              </div>
+            </div>
+            <div class="preview-content">${markdownToHtml(post.content)}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    container.innerHTML = `
+      <div class="empty-state">
+        ${Icons.warning}
+        <p>文章加载失败</p>
+        <button class="btn btn-primary" onclick="navigateTo('blog')">返回博客</button>
+      </div>
+    `;
+  }
+}
+
+async function previewArticle(id) {
+  navigateTo('article');
+  const container = document.getElementById('page-article');
+  container.innerHTML = '<div style="text-align:center;padding:48px;color:var(--color-text-placeholder);">加载中...</div>';
+
+  try {
+    const res = await api.getPost(id);
+    const post = res.data;
+
+    container.innerHTML = `
+      <div style="max-width:800px;margin:0 auto;">
+        <button class="btn btn-default btn-sm" onclick="navigateTo(window._prevPage||'posts')" style="margin-bottom:16px;">
           ${Icons.arrowLeft} 返回
         </button>
         <div class="card">
@@ -144,7 +192,7 @@ async function viewArticle(id) {
       <div class="empty-state">
         ${Icons.warning}
         <p>文章加载失败</p>
-        <button class="btn btn-primary" onclick="navigateTo('blog')">返回博客</button>
+        <button class="btn btn-primary" onclick="navigateTo(window._prevPage||'dashboard')">返回</button>
       </div>
     `;
   }

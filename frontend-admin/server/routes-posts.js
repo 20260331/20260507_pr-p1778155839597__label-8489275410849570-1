@@ -49,10 +49,18 @@ router.get('/:id', (req, res) => {
   if (!post) {
     return res.status(404).json({ code: 404, message: '文章不存在' });
   }
-  // 增加浏览量
-  db.prepare('UPDATE posts SET view_count = view_count + 1 WHERE id = ?').run(req.params.id);
-  post.view_count += 1;
   res.json({ code: 200, data: post });
+});
+
+router.post('/:id/view', (req, res) => {
+  const db = getDb();
+  const existing = db.prepare('SELECT id FROM posts WHERE id = ?').get(req.params.id);
+  if (!existing) {
+    return res.status(404).json({ code: 404, message: '文章不存在' });
+  }
+  db.prepare('UPDATE posts SET view_count = view_count + 1 WHERE id = ?').run(req.params.id);
+  const post = db.prepare('SELECT view_count FROM posts WHERE id = ?').get(req.params.id);
+  res.json({ code: 200, data: { view_count: post.view_count } });
 });
 
 // 创建文章
